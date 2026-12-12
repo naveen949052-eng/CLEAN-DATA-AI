@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visualizations | CleanData AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app-page">
+  <aside class="sidebar">
+    <a class="brand" href="/index.html"><span class="brand-mark">C</span><span>CleanData <strong>AI</strong></span></a>
+    <nav class="sidebar-nav" aria-label="Dashboard navigation">
+      <a href="/dashboard.html"><span class="nav-symbol">⌂</span>Overview</a>
+      <a href="/upload.html"><span class="nav-symbol">↑</span>Upload Dataset</a>
+      <a href="/upload.html"><span class="nav-symbol">▥</span>Data Analysis</a>
+      <a href="/upload.html"><span class="nav-symbol">✦</span>Data Cleaning</a>
+      <a href="/ai.html"><span class="nav-symbol">◎</span>AI Assistant</a>
+      <a class="active" href="/visualization.html"><span class="nav-symbol">◫</span>Visualizations</a>
+      <a href="/dashboard.html#download-reports"><span class="nav-symbol">▤</span>Reports</a>
+    </nav>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dashboard-header">
+      <button class="mobile-sidebar-toggle" type="button" aria-label="Open navigation">☰</button>
+      <div><p>Data intelligence</p><h1>Dataset Visualizations</h1></div>
+      <div class="header-actions"><span class="sample-label">Real dataset values</span></div>
+    </header>
+
+    <div class="dashboard-content visualization-content">
+      <section class="ai-toolbar panel visualization-toolbar">
+        <label for="visualizationDataset">Dataset</label>
+        <select id="visualizationDataset"><option value="">Select a dataset</option></select>
+        <label for="columnSelect">Column</label>
+        <select id="columnSelect" disabled><option value="">Select a column</option></select>
+        <label for="cleanedDatasetSelect">Cleaned dataset</label>
+        <select id="cleanedDatasetSelect"><option value="">Optional comparison</option></select>
+      </section>
+
+      <section class="panel download-report-panel" data-download-panel>
+        <div class="panel-heading">
+          <div><h2>Download &amp; Reports</h2><p>Export cleaned data or generate a quality report</p></div>
+          <span class="sample-chip">Selected dataset</span>
+        </div>
+        <div class="download-controls">
+          <label for="downloadDatasetSelect">Dataset</label>
+          <select id="downloadDatasetSelect"><option value="">Select a dataset</option></select>
+          <div class="selected-dataset-name" id="selectedDatasetName">No dataset selected</div>
+          <div class="download-actions">
+            <button type="button" class="btn btn-secondary" data-download-format="csv" disabled>Download Cleaned CSV</button>
+            <button type="button" class="btn btn-secondary" data-download-format="xlsx" disabled>Download Cleaned XLSX</button>
+            <button type="button" class="btn btn-secondary" data-download-format="xls" disabled>Download Cleaned XLS</button>
+            <button type="button" class="btn btn-primary" data-report-button disabled>Generate PDF Report</button>
+          </div>
+        </div>
+        <p class="report-availability" id="reportAvailability">
+          PDF reports include original analysis. Cleaned comparison and history are included when cleaning exists.
+        </p>
+        <div id="downloadStatus" class="download-status" role="status" aria-live="polite">
+          Select a dataset to enable downloads.
+        </div>
+      </section>
+
+      <div id="visualizationStatus" class="empty-state">Select a dataset to begin.</div>
+
+      <section id="visualizationCharts" class="visualization-section" hidden>
+        <div class="visual-summary-grid" id="visualSummary"></div>
+        <div class="visual-chart-grid">
+          <article class="panel"><div class="panel-heading"><div><h2>Dataset Shape</h2><p>Rows and columns</p></div></div><canvas id="shapeChart"></canvas></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Missing Values</h2><p>By column</p></div></div><canvas id="missingChart"></canvas></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Row Composition</h2><p>Duplicate versus unique</p></div></div><canvas id="duplicateChart"></canvas></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Invalid Values</h2><p>By column</p></div></div><canvas id="invalidChart"></canvas></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Outliers</h2><p>By numeric column</p></div></div><canvas id="outlierChart"></canvas></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Quality Score</h2><p>Overall data quality</p></div></div><canvas id="qualityChart"></canvas></article>
+        </div>
+      </section>
+
+      <section id="columnAnalysisSection" class="visualization-section" hidden>
+        <article class="panel">
+          <div class="panel-heading"><div><h2 id="columnTitle">Column Analysis</h2><p id="columnSubtitle">Actual column statistics</p></div></div>
+          <div class="column-stat-grid" id="columnStats"></div>
+          <div class="column-chart"><canvas id="distributionChart"></canvas></div>
+        </article>
+      </section>
+
+      <section id="comparisonSection" class="visualization-section" hidden>
+        <article class="panel">
+          <div class="panel-heading"><div><h2>Before and After Cleaning</h2><p>Original versus cleaned dataset</p></div></div>
+          <div class="comparison-cards" id="comparisonCards"></div>
+          <div class="comparison-grid">
+            <div><canvas id="comparisonChart"></canvas></div>
+            <div><canvas id="improvementChart"></canvas></div>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="/js/visualization.js"></script>
+  <script src="/js/download.js"></script>
+</body>
+</html>

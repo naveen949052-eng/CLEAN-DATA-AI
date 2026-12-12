@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Assistant | CleanData AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app-page">
+  <aside class="sidebar">
+    <a class="brand" href="/index.html"><span class="brand-mark">C</span><span>CleanData <strong>AI</strong></span></a>
+    <nav class="sidebar-nav" aria-label="Dashboard navigation">
+      <a href="/dashboard.html"><span class="nav-symbol">⌂</span>Overview</a>
+      <a href="/upload.html"><span class="nav-symbol">↑</span>Upload Dataset</a>
+      <a href="/upload.html"><span class="nav-symbol">▥</span>Data Analysis</a>
+      <a href="/upload.html"><span class="nav-symbol">✦</span>Data Cleaning</a>
+      <a class="active" href="/ai.html"><span class="nav-symbol">◎</span>AI Assistant</a>
+      <a href="/visualization.html"><span class="nav-symbol">◫</span>Visualizations</a>
+      <a href="/dashboard.html#download-reports"><span class="nav-symbol">▤</span>Reports</a>
+    </nav>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dashboard-header">
+      <button class="mobile-sidebar-toggle" type="button" aria-label="Open navigation">☰</button>
+      <div><p>Gemini-powered workspace</p><h1>AI Data Assistant</h1></div>
+      <div class="header-actions"><span class="gemini-indicator">✦ Gemini Assistant</span></div>
+    </header>
+
+    <div class="dashboard-content ai-content">
+      <section class="ai-toolbar panel">
+        <label for="datasetSelect">Selected dataset</label>
+        <select id="datasetSelect"><option value="">No uploaded datasets</option></select>
+        <button type="button" class="btn btn-secondary" id="explainDatasetButton" disabled>Explain Dataset</button>
+        <button type="button" class="btn btn-secondary" id="recommendationsButton" disabled>Suggest Cleaning</button>
+        <button type="button" class="btn btn-secondary" id="cleanedExplanationButton" disabled>Explain Cleaned Data</button>
+      </section>
+
+      <section class="ai-layout">
+        <article class="panel ai-chat-panel">
+          <div class="ai-chat-heading">
+            <div><span class="ai-avatar">✦</span><div><strong>CleanData AI Assistant</strong><small>Answers use this selected dataset's real analysis</small></div></div>
+            <span id="aiStatus" class="ai-status">Ready</span>
+          </div>
+          <div class="chat-messages" id="chatMessages" aria-live="polite">
+            <div class="chat-message ai-message">
+              <span>Hello! I'm your CleanData AI Assistant. Select a dataset and ask me anything about its quality, detected problems or cleaning recommendations.</span>
+            </div>
+          </div>
+          <div class="suggested-questions" id="suggestedQuestions">
+            <button type="button" data-question="Analyze my dataset.">Analyze my dataset</button>
+            <button type="button" data-question="What problems were detected?">Detected problems</button>
+            <button type="button" data-question="Which column should I clean first?">Clean first?</button>
+            <button type="button" data-question="Suggest the best cleaning strategy.">Cleaning strategy</button>
+            <button type="button" data-question="Explain my quality score.">Explain quality score</button>
+          </div>
+          <form class="chat-compose" id="chatForm">
+            <input type="text" id="chatInput" maxlength="2000" placeholder="Ask about this dataset..." autocomplete="off">
+            <button type="submit" class="btn btn-primary" id="sendMessageButton" disabled>Send</button>
+          </form>
+          <p class="ai-disclaimer">AI responses are suggestions and should be reviewed before applying any cleaning changes.</p>
+        </article>
+      </section>
+    </div>
+  </main>
+  <script src="/js/ai.js"></script>
+</body>
+</html>

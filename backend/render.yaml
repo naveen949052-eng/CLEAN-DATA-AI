@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: cleandata-ai
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: CLEANDATA_MAX_FILE_SIZE
+        value: 10MB

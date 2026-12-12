@@ -1,0 +1,21 @@
+target/
+.env
+.env.*
+*.env
+*.key
+*.pem
+*.p12
+*.jks
+uploads/
+backend/uploads/
+backend/target/
+.copilot/
+.idea/
+.vscode/
+*.iml
+*.log
+.DS_Store
+Thumbs.db
+
+# Local Salesforce CLI data
+.sf/

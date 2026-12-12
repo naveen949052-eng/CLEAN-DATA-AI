@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | CleanData AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app-page">
+  <aside class="sidebar">
+    <a class="brand" href="/index.html"><span class="brand-mark">C</span><span>CleanData <strong>AI</strong></span></a>
+    <nav class="sidebar-nav" aria-label="Dashboard navigation">
+      <a class="active" href="/dashboard.html"><span class="nav-symbol">⌂</span>Overview</a>
+      <a href="/upload.html"><span class="nav-symbol">↑</span>Upload Dataset</a>
+      <a href="/upload.html"><span class="nav-symbol">▥</span>Data Analysis</a>
+      <a href="/upload.html"><span class="nav-symbol">✦</span>Data Cleaning</a>
+      <a href="/ai.html"><span class="nav-symbol">◎</span>AI Assistant</a>
+      <a href="/visualization.html"><span class="nav-symbol">◫</span>Visualizations</a>
+      <a href="/dashboard.html#download-reports"><span class="nav-symbol">▤</span>Reports</a>
+    </nav>
+    <div class="sidebar-user"><div class="avatar">JD</div><div><strong>Jordan Davis</strong><span>Data Analyst</span></div></div>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dashboard-header">
+      <button class="mobile-sidebar-toggle" type="button" aria-label="Open navigation">☰</button>
+      <div><p>Overview</p><h1>Welcome to CleanData AI</h1></div>
+      <div class="header-actions"><span class="sample-label">Uploaded datasets</span><a class="btn btn-primary" href="/upload.html">Quick Upload</a></div>
+    </header>
+
+    <div class="dashboard-content">
+      <section class="summary-grid" aria-label="Summary metrics">
+        <article class="summary-card"><div class="summary-icon blue-icon">▦</div><div><span>Total Datasets</span><strong id="totalDatasets">0</strong><small><b>Uploaded files</b></small></div></article>
+        <article class="summary-card"><div class="summary-icon purple-icon">≡</div><div><span>Total Rows Processed</span><strong id="totalRows">0</strong><small><b>Across uploaded datasets</b></small></div></article>
+        <article class="summary-card"><div class="summary-icon orange-icon">!</div><div><span>Issues Detected</span><strong id="issuesDetected">0</strong><small><b>Across uploaded datasets</b></small></div></article>
+        <article class="summary-card"><div class="summary-icon green-icon">✓</div><div><span>Data Quality Score</span><strong id="averageQualityScore">0%</strong><small><b>Average uploaded dataset score</b></small></div></article>
+      </section>
+
+      <section class="panel download-report-panel" id="download-reports" data-download-panel>
+        <div class="panel-heading">
+          <div><h2>Download &amp; Reports</h2><p>Export cleaned data or generate a quality report</p></div>
+          <span class="sample-chip">Selected dataset</span>
+        </div>
+        <div class="download-controls">
+          <label for="downloadDatasetSelect">Dataset</label>
+          <select id="downloadDatasetSelect"><option value="">Select a dataset</option></select>
+          <div class="selected-dataset-name" id="selectedDatasetName">No dataset selected</div>
+          <div class="download-actions">
+            <button type="button" class="btn btn-secondary" data-download-format="csv" disabled>Download Cleaned CSV</button>
+            <button type="button" class="btn btn-secondary" data-download-format="xlsx" disabled>Download Cleaned XLSX</button>
+            <button type="button" class="btn btn-secondary" data-download-format="xls" disabled>Download Cleaned XLS</button>
+            <button type="button" class="btn btn-primary" data-report-button disabled>Generate PDF Report</button>
+          </div>
+        </div>
+        <p class="report-availability" id="reportAvailability">
+          PDF reports include original analysis. Cleaned comparison and history are included when cleaning exists.
+        </p>
+        <div id="downloadStatus" class="download-status" role="status" aria-live="polite">
+          Select a dataset to enable downloads.
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel quality-panel">
+          <div class="panel-heading"><div><h2>Data Quality Overview</h2><p>Current dataset quality distribution</p></div><span class="sample-chip">Sample data</span></div>
+          <canvas id="qualityChart" height="220"></canvas>
+        </article>
+        <article class="panel activity-panel">
+          <div class="panel-heading"><div><h2>Dataset Activity</h2><p>Processing activity this week</p></div><span class="sample-chip">Sample data</span></div>
+          <canvas id="activityChart" height="220"></canvas>
+        </article>
+      </section>
+
+      <section class="dashboard-grid lower-grid">
+        <article class="panel table-panel" id="recent-datasets">
+          <div class="panel-heading"><div><h2>Recent Datasets</h2><p>Latest workspace activity</p></div><a href="/upload.html">Upload dataset</a></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Dataset name</th><th>Rows</th><th>Quality</th><th>Updated</th></tr></thead>
+              <tbody id="recentDatasetRows">
+                <tr><td colspan="4">No datasets uploaded yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+        <article class="panel recent-panel">
+          <div class="panel-heading"><div><h2>Recent Activity</h2><p>Demo activity feed</p></div></div>
+          <div class="activity-feed"><div><span class="feed-dot blue-dot"></span><p><strong>No demo activity</strong><small>Upload and clean a dataset to begin.</small></p></div></div>
+        </article>
+      </section>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/download.js"></script>
+</body>
+</html>

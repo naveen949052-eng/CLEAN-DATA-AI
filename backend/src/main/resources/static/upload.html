@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Dataset | CleanData AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app-page">
+  <aside class="sidebar">
+    <a class="brand" href="/index.html"><span class="brand-mark">C</span><span>CleanData <strong>AI</strong></span></a>
+    <nav class="sidebar-nav" aria-label="Dashboard navigation">
+      <a href="/dashboard.html"><span class="nav-symbol">⌂</span>Overview</a>
+      <a class="active" href="/upload.html"><span class="nav-symbol">↑</span>Upload Dataset</a>
+      <a href="/upload.html"><span class="nav-symbol">▥</span>Data Analysis</a>
+      <a href="/upload.html"><span class="nav-symbol">✦</span>Data Cleaning</a>
+      <a href="/ai.html"><span class="nav-symbol">◎</span>AI Assistant</a>
+      <a href="/visualization.html"><span class="nav-symbol">◫</span>Visualizations</a>
+      <a href="/dashboard.html#download-reports"><span class="nav-symbol">▤</span>Reports</a>
+    </nav>
+    <div class="sidebar-user"><div class="avatar">JD</div><div><strong>Jordan Davis</strong><span>Data Analyst</span></div></div>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dashboard-header">
+      <button class="mobile-sidebar-toggle" type="button" aria-label="Open navigation">☰</button>
+      <div><p>Data Workspace</p><h1>Upload Dataset</h1></div>
+      <div class="header-actions"><a class="btn btn-secondary" href="/dashboard.html">Back to Dashboard</a></div>
+    </header>
+
+    <div class="dashboard-content upload-content">
+      <section class="upload-heading">
+        <div><div class="eyebrow"><span></span> Step 1 of 4</div><h2>Add your dataset</h2><p>Upload a file to begin preparing it for analysis.</p></div>
+      </section>
+
+      <section class="upload-layout">
+        <div class="upload-card">
+          <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" hidden>
+          <label class="drop-zone" id="dropZone" for="fileInput">
+            <div class="upload-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v3.5A1.5 1.5 0 006.5 20h11a1.5 1.5 0 001.5-1.5V15"/></svg>
+            </div>
+            <h3>Drag and drop your file here</h3>
+            <p>or choose a file from your computer</p>
+            <span class="browse-btn">Browse Files</span>
+            <small id="fileName">No file selected</small>
+            <small id="fileSize"></small>
+          </label>
+          <div class="upload-actions">
+            <button type="button" class="btn btn-primary" id="uploadButton" disabled>Upload Dataset</button>
+          </div>
+          <div class="upload-progress" id="uploadProgress" hidden>
+            <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+            <span id="progressText">Preparing upload...</span>
+          </div>
+          <div class="upload-message" id="uploadMessage" role="status" aria-live="polite"></div>
+        </div>
+
+        <aside class="upload-info">
+          <h3>Supported formats</h3>
+          <div class="format-row"><span class="format-icon csv-format">CSV</span><div><strong>CSV Files</strong><small>.csv format</small></div><i>✓</i></div>
+          <div class="format-row"><span class="format-icon excel-format">XLS</span><div><strong>Excel Files</strong><small>.xlsx or .xls format</small></div><i>✓</i></div>
+          <hr>
+          <h3>Upload instructions</h3>
+          <ul>
+            <li>Use a header row for column names</li>
+            <li>Keep data in a tabular format</li>
+            <li>Remove password protection</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section class="preview-section" id="previewSection" hidden>
+        <div class="panel preview-panel">
+          <div class="panel-heading">
+            <div>
+              <h2 id="previewTitle">Dataset Preview</h2>
+              <p id="previewSubtitle"></p>
+            </div>
+            <button type="button" class="btn btn-secondary" id="resetUpload">Upload Another</button>
+          </div>
+          <div class="preview-meta" id="previewMeta"></div>
+          <div class="analysis-actions">
+            <button type="button" class="btn btn-primary" id="analyzeDatasetButton">Analyze Dataset</button>
+            <span id="analysisStatus"></span>
+          </div>
+          <section class="quality-analysis" id="qualityAnalysis" hidden>
+            <div class="quality-summary" id="qualitySummary"></div>
+            <div class="quality-grid" id="qualityGrid"></div>
+            <div class="quality-details">
+              <article class="panel">
+                <h3>Column Analysis</h3>
+                <div id="columnAnalysis"></div>
+              </article>
+              <article class="panel">
+                <h3>Recommendations</h3>
+                <div id="qualityRecommendations"></div>
+              </article>
+            </div>
+          </section>
+          <div class="table-wrap spreadsheet-wrap">
+            <table class="preview-table" id="previewTable">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <section class="cleaning-section" id="cleaningSection">
+            <div class="panel-heading">
+              <div>
+                <h2>Smart Data Cleaning</h2>
+                <p>Configure operations, review them, then create a separate cleaned dataset.</p>
+              </div>
+            </div>
+            <div class="cleaning-config">
+              <label>Dataset
+                <input type="text" id="cleaningDatasetName" readonly>
+              </label>
+              <label>Column
+                <select id="cleaningColumn"><option value="">Select a column</option></select>
+              </label>
+              <label>Operation
+                <select id="cleaningOperation">
+                  <optgroup label="Missing values">
+                    <option value="fill_mean">Fill numeric missing values with mean</option>
+                    <option value="fill_median">Fill numeric missing values with median</option>
+                    <option value="fill_mode">Fill missing values with mode</option>
+                    <option value="fill_custom">Fill missing values with custom value</option>
+                    <option value="remove_missing_rows">Remove rows containing missing values</option>
+                  </optgroup>
+                  <optgroup label="Duplicates">
+                    <option value="remove_duplicates">Remove duplicate rows</option>
+                  </optgroup>
+                  <optgroup label="Invalid values">
+                    <option value="replace_invalid_custom">Replace invalid values with custom value</option>
+                    <option value="replace_invalid_median">Replace invalid numeric values with median</option>
+                    <option value="flag_invalid">Flag invalid values without changing</option>
+                  </optgroup>
+                  <optgroup label="Format">
+                    <option value="trim_whitespace">Trim leading/trailing whitespace</option>
+                    <option value="text_title_case">Standardize text capitalization</option>
+                    <option value="text_uppercase">Convert text to uppercase</option>
+                    <option value="text_lowercase">Convert text to lowercase</option>
+                    <option value="categorical_standardize">Standardize categorical values</option>
+                    <option value="normalize_date">Normalize dates to YYYY-MM-DD</option>
+                    <option value="numeric_convert">Convert safe numeric strings</option>
+                  </optgroup>
+                  <optgroup label="Outliers">
+                    <option value="keep_outliers">Keep outliers unchanged</option>
+                    <option value="cap_outliers">Cap outliers at IQR bounds</option>
+                    <option value="remove_outliers">Remove rows containing outliers</option>
+                  </optgroup>
+                </select>
+              </label>
+              <label>Replacement value
+                <input type="text" id="cleaningValue" placeholder="Optional custom value">
+              </label>
+              <button type="button" class="btn btn-secondary" id="addCleaningOperation">Add Operation</button>
+            </div>
+            <div class="operation-review">
+              <h3>Review Configuration</h3>
+              <div id="cleaningOperationList"><p>No operations added.</p></div>
+            </div>
+            <div class="analysis-actions">
+              <button type="button" class="btn btn-primary" id="applyCleaningButton" disabled>Apply Cleaning</button>
+              <span id="cleaningStatus"></span>
+            </div>
+            <section class="cleaning-results" id="cleaningResults" hidden>
+              <div class="cleaning-summary" id="cleaningSummary"></div>
+              <div class="cleaned-preview-grid">
+                <article class="panel">
+                  <h3>Original Dataset</h3>
+                  <div class="table-wrap spreadsheet-wrap"><table class="preview-table" id="originalComparisonTable"><thead></thead><tbody></tbody></table></div>
+                </article>
+                <article class="panel">
+                  <h3>Cleaned Dataset</h3>
+                  <div class="table-wrap spreadsheet-wrap"><table class="preview-table" id="cleanedComparisonTable"><thead></thead><tbody></tbody></table></div>
+                </article>
+              </div>
+              <div class="quality-details">
+                <article class="panel">
+                  <h3>Cleaning History</h3>
+                  <div id="cleaningHistory"></div>
+                </article>
+                <article class="panel">
+                  <h3>Remaining Issues</h3>
+                  <div id="remainingIssues"></div>
+                </article>
+              </div>
+            </section>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="/js/main.js"></script>
+</body>
+</html>
